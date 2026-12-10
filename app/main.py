@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi import HTTPException
+
 
 app = FastAPI()
 
@@ -55,7 +57,10 @@ def edit_notes(id: int, updated_note:NoteCreate):
 
 			return{"message":"Note updated",
 				"Note":note	}
-	return{"message":"No note found"}
+	raise HTTPException(
+		status_code=404,
+		detail="Note not found"
+)
 		
 
 
@@ -68,7 +73,11 @@ def deleted_note(id:int):
 			return{"Message":"deleted",
 				"note": note	}
 					
+	raise HTTPException(
+		status_code=404,
+		detail="Note not found"
+		
 
-	return{"message":"No note found"}
 
+	)
 
